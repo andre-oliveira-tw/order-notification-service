@@ -9,7 +9,6 @@ app:
     orders-queue: orders
 
 ---
----
 spring:
   config:
     activate:

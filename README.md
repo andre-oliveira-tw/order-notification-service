@@ -17,13 +17,13 @@ Stack: Java · TypeScript · AWS · Azure DevOps
 - [x] Test endpoints with `curl`
 - [x] Git commit + phase summary
 
-### Phase 2 — SQS Listener (Spring Cloud AWS + LocalStack)
-- [ ] Add Spring Cloud AWS dependency
-- [ ] Start LocalStack via Colima (`docker run localstack/localstack`)
-- [ ] Configure SQS queue locally
-- [ ] Add `@SqsListener` to `OrderService`
-- [ ] Test message consumption end-to-end locally
-- [ ] Git commit + phase summary
+### Phase 2 — SQS Listener (Spring Cloud AWS + ElasticMQ)
+- [x] Add Spring Cloud AWS dependency (4.1.0)
+- [x] Start ElasticMQ via Colima (`docker run softwaremill/elasticmq`)
+- [x] Configure SQS queue locally
+- [x] Add `@SqsListener` — dedicated `OrderMessageListener` class
+- [x] Test message consumption end-to-end locally
+- [x] Git commit + phase summary
 
 ### Phase 3 — TypeScript Lambda
 - [ ] Bootstrap Lambda project with TypeScript
