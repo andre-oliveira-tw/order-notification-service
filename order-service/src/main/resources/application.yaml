@@ -3,6 +3,30 @@ spring:
     name: order-service
   jpa:
     open-in-view: false
+
+app:
+  sqs:
+    orders-queue: orders
+
+---
+---
+spring:
+  config:
+    activate:
+      on-profile: local
   h2:
     console:
       enabled: true
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+      credentials:
+        access-key: test
+        secret-key: test
+      sqs:
+        endpoint: http://localhost:9324
+
+logging:
+  pattern:
+    console: "%clr(%d{HH:mm:ss}){faint} %clr(%-5level) %clr(%logger{36}){cyan} : %msg%n"
