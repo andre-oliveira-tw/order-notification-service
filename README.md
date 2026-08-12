@@ -15,7 +15,7 @@ Stack: Java · TypeScript · AWS · Azure DevOps
 - [x] Create `OrderService`
 - [x] Create `OrderController` — `POST /orders` and `GET /orders/{id}`
 - [x] Test endpoints with `curl`
-- [ ] Git commit + phase summary
+- [x] Git commit + phase summary
 
 ### Phase 2 — SQS Listener (Spring Cloud AWS + LocalStack)
 - [ ] Add Spring Cloud AWS dependency

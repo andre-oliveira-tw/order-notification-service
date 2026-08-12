@@ -12,8 +12,10 @@ import lombok.RequiredArgsConstructor;
 public class OrderService {
     private final OrderRepository repository;
 
-    public Order createOrder(Order order) {
-        order.setStatus("PENDING");
+    public Order createOrder(CreateOrderRequest request) {
+        Order order = new Order();
+        order.setCustomerId(request.customerId());
+        order.setStatus(OrderStatus.PENDING);
         order.setCreatedAt(LocalDateTime.now());
         return repository.save(order);
     }

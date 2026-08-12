@@ -17,8 +17,8 @@ public class OrderController {
     private final OrderService service;
 
     @PostMapping
-    public ResponseEntity<Order> receiveOrder(@RequestBody Order order) {
-        return ResponseEntity.status(201).body(service.createOrder(order));
+    public ResponseEntity<Order> createOrder(@RequestBody CreateOrderRequest request) {
+        return ResponseEntity.status(201).body(service.createOrder(request));
     }
 
     @GetMapping("/{id}")
