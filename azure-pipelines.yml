@@ -1,0 +1,96 @@
+trigger:
+  branches:
+    include:
+      - main
+
+stages:
+  - stage: BuildJava
+    displayName: Build Java
+    jobs:
+      - job: Build
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: JavaToolInstaller@0
+            inputs:
+              versionSpec: '17'
+              jdkArchitectureOption: x64
+              jdkSourceOption: PreInstalled
+
+          - script: cd order-service && ./mvnw package -DskipTests
+            displayName: Maven package
+
+          - publish: order-service/target/*.jar
+            artifact: java-artifact
+
+  - stage: BuildTypeScript
+    displayName: Build TypeScript
+    jobs:
+      - job: Build
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+
+          - script: cd order-lambda && npm ci
+            displayName: Install dependencies
+
+          - script: cd order-lambda && npm run typecheck
+            displayName: Type check
+
+          - script: cd order-lambda && npm run build
+            displayName: Bundle Lambda
+
+          - publish: order-lambda/dist
+            artifact: lambda-artifact
+
+  - stage: DeployStaging
+    displayName: Deploy to Staging
+    dependsOn:
+      - BuildJava
+      - BuildTypeScript
+    jobs:
+      - job: Deploy
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - download: current
+            artifact: lambda-artifact
+
+          - task: AWSShellScript@1
+            inputs:
+              awsCredentials: 'aws-service-connection'
+              regionName: 'us-east-1'
+              scriptType: inline
+              inlineScript: |
+                aws lambda update-function-code \
+                  --function-name order-lambda-staging \
+                  --zip-file fileb://$(Pipeline.Workspace)/lambda-artifact/handler.js
+
+  - stage: DeployProd
+    displayName: Deploy to Production
+    dependsOn: DeployStaging
+    jobs:
+      - deployment: Deploy
+        pool:
+          vmImage: ubuntu-latest
+        environment: production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: lambda-artifact
+
+                - task: AWSShellScript@1
+                  inputs:
+                    awsCredentials: 'aws-service-connection'
+                    regionName: 'us-east-1'
+                    scriptType: inline
+                    inlineScript: |
+                      aws lambda update-function-code \
+                        --function-name order-lambda-prod \
+                        --zip-file fileb://$(Pipeline.Workspace)/lambda-artifact/handler.js
+

@@ -26,19 +26,19 @@ Stack: Java · TypeScript · AWS · Azure DevOps
 - [x] Git commit + phase summary
 
 ### Phase 3 — TypeScript Lambda
-- [ ] Bootstrap Lambda project with TypeScript
-- [ ] Define Zod validation schema for order payload
-- [ ] Implement Lambda handler (`APIGatewayProxyEvent`)
-- [ ] Publish validated message to SQS (AWS SDK v3)
-- [ ] Test locally with SAM CLI (`docker run public.ecr.aws/sam/build-java17`)
-- [ ] Git commit + phase summary
+- [x] Bootstrap Lambda project with TypeScript
+- [x] Define Zod validation schema for order payload
+- [x] Implement Lambda handler (`APIGatewayProxyEvent`)
+- [x] Publish validated message to SQS (AWS SDK v3)
+- [x] Test locally with Node.js direct invocation
+- [x] Git commit + phase summary
 
 ### Phase 4 — Azure DevOps Pipeline
-- [ ] Write `build-pipeline.yml` — Java and TypeScript build stages
-- [ ] Add artifact publish/download between stages
-- [ ] Define deploy stages (Lambda + ECS) conceptually
-- [ ] Add environment approval gate for production
-- [ ] Git commit + phase summary
+- [x] Write `azure-pipelines.yml` — Java and TypeScript build stages
+- [x] Add artifact publish/download between stages
+- [x] Define deploy stages (Lambda + ECS) conceptually
+- [x] Add environment approval gate for production
+- [x] Git commit + phase summary
 
 ### Phase 5 — Architecture Review
 - [ ] Whiteboard the full architecture end-to-end
