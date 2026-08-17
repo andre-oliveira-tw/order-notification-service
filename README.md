@@ -1,6 +1,6 @@
-# bradesco-prep — Order Notification Service
+# Order Notification Service
 
-Preparation challenge for a Systems Architect client engagement.
+Event-driven order processing system — Java/Spring Boot, TypeScript Lambda, SQS, Azure DevOps CI/CD.
 Stack: Java · TypeScript · AWS · Azure DevOps
 
 ---

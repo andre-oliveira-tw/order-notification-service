@@ -1,4 +1,4 @@
-package com.bradesco.order_service;
+package io.github.andreoliveirtw.orderservice;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

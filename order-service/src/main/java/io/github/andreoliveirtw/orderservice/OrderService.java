@@ -1,4 +1,4 @@
-package com.bradesco.order_service;
+package io.github.andreoliveirtw.orderservice;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
