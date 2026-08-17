@@ -41,9 +41,9 @@ Stack: Java · TypeScript · AWS · Azure DevOps
 - [x] Git commit + phase summary
 
 ### Phase 5 — Architecture Review
-- [ ] Whiteboard the full architecture end-to-end
-- [ ] Justify each AWS service choice (SQS vs SNS vs EventBridge, ECS vs Lambda, etc.)
-- [ ] Walk through interview question map per pillar (see CLAUDE.md)
+- [x] Whiteboard the full architecture end-to-end
+- [x] Justify each AWS service choice (SQS vs SNS vs EventBridge, ECS vs Lambda, etc.)
+- [x] Walk through interview question map per pillar (see CLAUDE.md)
 
 ---
 
