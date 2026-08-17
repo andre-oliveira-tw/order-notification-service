@@ -50,11 +50,46 @@ Stack: Java · TypeScript · AWS · Azure DevOps
 ## Architecture
 
 ```
-[curl/client]
-    │ HTTP POST /orders
-    ▼
-[API Gateway] → [Lambda TypeScript] → [SQS] → [ECS Fargate Java/Spring Boot] → [RDS]
-                                                                              → [SNS notification]
+Client
+  │
+  │  POST /orders
+  ▼
+API Gateway
+  │
+  │  trigger
+  ▼
+Lambda (TypeScript)
+  │  • Zod validation
+  │  • Returns 202 Accepted
+  │
+  │  publish message
+  ▼
+SQS Queue
+  │
+  │  @SqsListener (at-least-once delivery)
+  ▼
+ECS Fargate — Spring Boot
+  ├──▶  RDS (PostgreSQL)     persist order
+  └──▶  SNS                  fan-out notification (email / push)
 ```
 
-CI/CD: Azure DevOps pipeline → AWS
+### Key design decisions
+
+| Choice | Reason |
+|---|---|
+| SQS between Lambda and ECS | Decouples producer from consumer; absorbs traffic bursts; redelivers on ECS failure |
+| ECS Fargate over Lambda for Spring Boot | JVM startup time (5–15s) is incompatible with Lambda cold start requirements |
+| SNS at the end | Fan-out: one publish reaches email, SMS, and webhook subscribers simultaneously |
+| IAM Task Role | Temporary credentials injected by ECS agent — no hardcoded keys |
+| Private subnet + VPC endpoints | ECS reaches SQS and RDS without a public IP or NAT Gateway |
+
+### CI/CD
+
+```
+Azure DevOps Pipeline
+  ├── BuildJava      mvn package → artifact: JAR
+  ├── BuildTypeScript  npm ci + esbuild → artifact: Lambda bundle
+  ├── DeployStaging  (auto, after both builds pass)
+  └── DeployProd     (manual approval gate via ADO environment)
+        └── AWS auth via OIDC service connection (no long-lived keys)
+```
